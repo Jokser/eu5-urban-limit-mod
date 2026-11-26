@@ -127,6 +127,21 @@ only 21 under 10k people, so no half-empty towns. Bohemia / Moravia / Silesia: 8
 historical cities of 10k+ (de Vries); Italy and the north German / Low Countries core match, Iberia is short
 (18 vs 37, the Andalusian agro-towns have few burghers), central Europe and Poland run high.
 
+## Potential limit (not applied): town population gate 5 -> 10
+Seen with Prosper or Perish (run 18a3081e, 1500 save, Europe; AI urbanization 0.6 from 1337): of 715 towns founded
+since 1337, **143 have under 10,000 people** - avg 7.4k people, 0.4k burghers, tax 2.8 (a rural location averages
+18.4k people and tax 3.0), i.e. villages with a town rank. Mostly south Germany, Rus' / Ruthenia, Balkans, Hungary;
+plain farming RGOs (wool, wheat, millet, fiber crops, legumes). In our run without P&P there were only 25 towns under
+10k in 1501 (AI urbanization was still 0.2 then), so check a run WITHOUT P&P and with 0.6 from the start first.
+Candidate gates (location_ranks town allow, a generator replace like the city one):
+- **population 5 -> 10** (cleanest): would have blocked 143 of the 715 new towns (20%); 2268 rural locations still
+  qualify. 15 -> 247 (35%), 20 -> 331 (46%).
+- development: weak (small towns 19.8 vs normal new towns 22.9).
+- prosperity, market access, control: no difference between the groups.
+- not measured yet: no town next to another town/city (vanilla precedent: the grant-town-rights parliament issue,
+  `NOT = { any_neighbor_location = { is_city = yes } }`), or a road to the capital.
+Do NOT lower the AI define instead: below 0.6 the AI cannot use the institution caps.
+
 ## TODO: named exceptions
 Historical cities that the map flags cannot tell from empty desert:
 - cities in the 1337 setup that fail the CITY rule: Sijilmasa (also fails town), Timbuktu (also fails town; the Niger
