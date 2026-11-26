@@ -1,0 +1,7 @@
+﻿# Urban Limit Reworked: the early council hall is available from 1337. Town councils and magistrates were the norm
+# long before the Renaissance (Italian communes, Magdeburg law, Hanseatic councils). written_alphabet is an age-1 root
+# that almost every country has at the start (1885 of 1927 in a 1341 save). Vanilla early_council_hall_advance (age 2)
+# still unlocks it too.
+TRY_INJECT:written_alphabet = {
+	unlock_building = early_council_hall
+}

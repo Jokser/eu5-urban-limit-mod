@@ -216,7 +216,7 @@ town = {
 		local_nobles_desired_pop = 0.025
 		local_clergy_desired_pop = 0.05
 		
-		local_max_control = 0.05
+		# Urban Limit Reworked: local_max_control = 0.05 removed - it comes from the early council hall
 		local_population_capacity = 20
 		local_population_capacity_modifier = 0.10
 		local_food_capacity = 250

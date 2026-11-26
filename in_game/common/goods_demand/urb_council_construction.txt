@@ -1,0 +1,5 @@
+﻿# Urban Limit Reworked: early council hall built from timber only (vanilla town buildings: masonry 0.75 + glass 0.2).
+urb_council_hall_construction = {
+	lumber = 0.95
+	category = building_construction
+}

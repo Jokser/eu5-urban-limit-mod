@@ -127,6 +127,27 @@ only 21 under 10k people, so no half-empty towns. Bohemia / Moravia / Silesia: 8
 historical cities of 10k+ (de Vries); Italy and the north German / Low Countries core match, Iberia is short
 (18 vs 37, the Andalusian agro-towns have few burghers), central Europe and Poland run high.
 
+## 1.2 EXPERIMENT (2026-11-26): control from a town council, not from the town rank
+Problem: the AI founds towns everywhere, many without burghers (P&P 1550: 345 of 1135 towns under 1,000 burghers;
+our run 1600: 89 of 919). The AI's building utility counts "Utility from increasing average control" (exe debug
+string), and the town rank gives `local_max_control = 0.05` for free.
+Change:
+- **Town rank:** `local_max_control = 0.05` removed (generator anchor in `regen_location_ranks.ps1`). City (+10%) and
+  megalopolis (+20%) keep theirs.
+- **Early council hall** (`building_types/urb_council_hall.txt`, REPLACE_OR_CREATE of vanilla) is the town council:
+  +5% max control (vanilla +2.5%), 100 burghers, built like a marketplace (180 days, not `expensive`), timber only
+  (`urb_council_hall_construction`: lumber 0.95), upkeep lumber 0.1 + beeswax 0.02 (vanilla paper 0.2 + books 0.05: for
+  ~1,070 halls that would have been ~45% of world paper and ~55% of world books output in 1341; lumber and beeswax are
+  ~3% each).
+- **Available from 1337:** `TRY_INJECT:written_alphabet` unlocks it (an age-1 root that 1885 of 1927 countries have at
+  the start); vanilla `early_council_hall_advance` (age 2) still unlocks it too. Council hall (age 3) and modern
+  council hall (age 5) stay vanilla and obsolete it.
+- **Every starting town, city and megalopolis gets one** on `on_game_start` (`on_action/urb_on_actions.txt`:
+  `construct_building` instant, cost 0), so the start keeps its control. New towns have to build their own.
+- NEW GAME ONLY: in an existing save towns lose the rank control and have no hall.
+To check in game: error.log; that starting towns really have the hall; AI hall building; average control of big
+countries; number of towns and the share under 1,000 burghers.
+
 ## Potential limit (not applied): town population gate 5 -> 10
 Seen with Prosper or Perish (run 18a3081e, 1500 save, Europe; AI urbanization 0.6 from 1337): of 715 towns founded
 since 1337, **143 have under 10,000 people** - avg 7.4k people, 0.4k burghers, tax 2.8 (a rural location averages

@@ -1,0 +1,30 @@
+﻿# Urban Limit Reworked: append to the base on_actions only through an on_actions sub-block.
+on_game_start = {
+	on_actions = { urb_give_town_councils }
+}
+
+# Every starting town, city and megalopolis gets an early council hall, so the start keeps the +5% max control that
+# the town rank used to give (the rank no longer does). Instant and free. New towns must build their own.
+urb_give_town_councils = {
+	effect = {
+		every_country = {
+			every_owned_location = {
+				limit = {
+					OR = {
+						location_rank = location_rank:town
+						location_rank = location_rank:city
+						location_rank = location_rank:megalopolis
+					}
+					NOT = { has_building = building_type:early_council_hall }
+					NOT = { has_building = building_type:council_hall }
+					NOT = { has_building = building_type:modern_council_hall }
+				}
+				construct_building = {
+					building_type = building_type:early_council_hall
+					instant = yes
+					cost_multiplier = 0
+				}
+			}
+		}
+	}
+}

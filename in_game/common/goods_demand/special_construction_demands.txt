@@ -1,4 +1,4 @@
-
+﻿
 upgrade_rgo_demand_mining = {
 	lumber = 0.1
 	category = building_construction
