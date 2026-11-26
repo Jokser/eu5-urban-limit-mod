@@ -155,6 +155,18 @@ Change:
 - NEW GAME ONLY: in an existing save towns lose the rank control and have no hall.
 To check in game: error.log; that starting towns really have the hall; AI hall building; average control of big
 countries; number of towns and the share under 1,000 burghers.
+Result (run without P&P, Europe, 1500): 849 towns, 115 cities; towns under 1,000 burghers 11% (1.1 run 15%, P&P 34%);
+halls in 79% of the new towns and 114 of 115 cities. Accepted.
+
+### Prosper or Perish compatibility (separate mod, `tools/regen_pp_compat.ps1`)
+P&P replaces `main_menu/setup/1337/07_cities_and_buildings.txt` with its own ranks and no `town_setup` (its starting
+buildings come from `building_manager` lists), so our template halls never apply there. The generator writes the
+separate mod `mod/Urban Limit Reworked - Prosper or Perish compatibility` with
+`main_menu/setup/1337/14_urb_pp_council_halls.txt` (BOM-free): one `early_council_hall = { tag level location }` per
+town / city / megalopolis in P&P's 07 file (1010 on 2026-11-26), owner from RSF's `10_countries*.txt` if RSF is
+installed, else vanilla's. RSF's own `07_cities_and_buildings_RSF.txt` locations are skipped (they keep `town_setup`).
+P&P's `INJECT:early_council_hall` (can_close = no) composes with our REPLACE_OR_CREATE. Load order: RSF, Urban Limit,
+P&P, then the compat patch. Re-run after P&P / RSF updates.
 
 ## Potential limit (not applied): town population gate 5 -> 10
 Seen with Prosper or Perish (run 18a3081e, 1500 save, Europe; AI urbanization 0.6 from 1337): of 715 towns founded
