@@ -144,8 +144,14 @@ Change:
 - **Council hall (age 3) +10%, modern council hall (age 5) +15%** (vanilla +5% / +10%; REPLACE_OR_CREATE copies of
   vanilla otherwise). A town with its hall has exactly vanilla control from age 3 on (vanilla rank 5% + hall 5% / 10%);
   only the first step is lower (5% vs vanilla 7.5% with the early hall) - the price of no free control from the rank.
-- **Every starting town, city and megalopolis gets one** on `on_game_start` (`on_action/urb_on_actions.txt`:
-  `construct_building` instant, cost 0), so the start keeps its control. New towns have to build their own.
+- **Every starting town, city and megalopolis gets one** through the town templates: the generator writes
+  `in_game/common/town_setups/00_default.txt` from vanilla with `early_council_hall = 1` in each of the 118 templates
+  (every ranked 1337 location, vanilla and RSF, uses a `town_setup`). The hall is there from the first day, so the start
+  keeps its control. New towns have to build their own. (First try was an `on_game_start` `construct_building`; it
+  failed validation without `cost_multiplier_reason` and its halls finished only after the start, so control had to
+  catch up - dropped.)
+- Production methods renamed `urb_*_council_hall_maintenance`: an override with the vanilla PM name is rejected
+  ("duplicated production method name"), so the hall kept vanilla's paper + books upkeep in the first test.
 - NEW GAME ONLY: in an existing save towns lose the rank control and have no hall.
 To check in game: error.log; that starting towns really have the hall; AI hall building; average control of big
 countries; number of towns and the share under 1,000 burghers.

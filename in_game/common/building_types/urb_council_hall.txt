@@ -20,7 +20,7 @@ REPLACE_OR_CREATE:early_council_hall = {
 	megalopolis = yes
 	build_time = merchant_build_time
 	unique_production_methods = {
-		early_council_hall_maintenance = {
+		urb_early_council_hall_maintenance = {	# unique name: vanilla early_council_hall_maintenance is already registered
 			icon_type = building_type
 			icon = early_council_hall
 			lumber = 0.1
@@ -58,7 +58,7 @@ REPLACE_OR_CREATE:council_hall = {
 	build_time = government_build_time
 
 	unique_production_methods = {
-		council_hall_maintenance = {
+		urb_council_hall_maintenance = {	# unique name
 			icon_type = building_type
 			icon = council_hall
 			paper = 0.35
@@ -98,7 +98,7 @@ REPLACE_OR_CREATE:modern_council_hall = {
 	build_time = government_build_time
 
 	unique_production_methods = {
-		modern_council_hall_maintenance = {
+		urb_modern_council_hall_maintenance = {	# unique name
 			icon_type = building_type
 			icon = modern_council_hall
 			paper = 0.6
