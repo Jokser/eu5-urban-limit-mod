@@ -34,3 +34,88 @@ REPLACE_OR_CREATE:early_council_hall = {
 		local_crown_estate_power = 0.10
 	}
 }
+
+# council_hall (age 3): local_max_control 0.05 -> 0.10 and modern_council_hall (age 5): 0.10 -> 0.15, so a town with
+# the hall has exactly vanilla control from age 3 on (vanilla: rank 5% + hall 5% / 10%; now: rank 0 + hall 10% / 15%).
+# Full vanilla definitions otherwise (re-check after game patches).
+REPLACE_OR_CREATE:council_hall = {
+	audio_tier = 2
+	is_foreign = no
+	max_levels = 1
+	pop_type = burghers
+
+	employment_size = generic_burgher_employment
+
+	category = government_category
+	forbidden_for_estates = yes
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+
+	build_time = government_build_time
+
+	unique_production_methods = {
+		council_hall_maintenance = {
+			icon_type = building_type
+			icon = council_hall
+			paper = 0.35
+			fine_cloth = 0.05
+			books = 0.1
+			category = building_maintenance
+		}
+	}
+
+	obsolete = early_council_hall
+
+	construction_demand = town_building_construction
+
+	modifier = {
+		local_max_control = 0.10	# Urban Limit Reworked: vanilla 0.05 (the town rank no longer gives 0.05)
+		local_crown_estate_power = 0.2
+	}
+}
+
+REPLACE_OR_CREATE:modern_council_hall = {
+	audio_tier = 3
+	is_foreign = no
+	max_levels = 1
+	pop_type = burghers
+
+	employment_size = generic_burgher_employment
+
+	category = government_category
+	forbidden_for_estates = yes
+
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+
+	build_time = government_build_time
+
+	unique_production_methods = {
+		modern_council_hall_maintenance = {
+			icon_type = building_type
+			icon = modern_council_hall
+			paper = 0.6
+			fine_cloth = 0.1
+			books = 0.15
+			marble = 0.05
+			category = building_maintenance
+		}
+	}
+
+	obsolete = council_hall
+
+	construction_demand = town_building_construction
+
+	modifier = {
+		local_max_control = 0.15	# Urban Limit Reworked: vanilla 0.10 (the town rank no longer gives 0.05)
+		local_crown_estate_power = 0.5
+	}
+
+}

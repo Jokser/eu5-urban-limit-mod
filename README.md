@@ -140,8 +140,10 @@ Change:
   ~1,070 halls that would have been ~45% of world paper and ~55% of world books output in 1341; lumber and beeswax are
   ~3% each).
 - **Available from 1337:** `TRY_INJECT:written_alphabet` unlocks it (an age-1 root that 1885 of 1927 countries have at
-  the start); vanilla `early_council_hall_advance` (age 2) still unlocks it too. Council hall (age 3) and modern
-  council hall (age 5) stay vanilla and obsolete it.
+  the start); vanilla `early_council_hall_advance` (age 2) still unlocks it too.
+- **Council hall (age 3) +10%, modern council hall (age 5) +15%** (vanilla +5% / +10%; REPLACE_OR_CREATE copies of
+  vanilla otherwise). A town with its hall has exactly vanilla control from age 3 on (vanilla rank 5% + hall 5% / 10%);
+  only the first step is lower (5% vs vanilla 7.5% with the early hall) - the price of no free control from the rank.
 - **Every starting town, city and megalopolis gets one** on `on_game_start` (`on_action/urb_on_actions.txt`:
   `construct_building` instant, cost 0), so the start keeps its control. New towns have to build their own.
 - NEW GAME ONLY: in an existing save towns lose the rank control and have no hall.
