@@ -168,6 +168,13 @@ installed, else vanilla's. RSF's own `07_cities_and_buildings_RSF.txt` locations
 P&P's `INJECT:early_council_hall` (can_close = no) composes with our REPLACE_OR_CREATE. Load order: RSF, Urban Limit,
 P&P, then the compat patch. Re-run after P&P / RSF updates.
 
+## English text for every game language (1.2.1, 2026-11-29)
+Players with the game in another language saw raw keys / empty tooltips for the mod's own texts (rank gates,
+province caps, geography rules, council-hall upkeep names). `tools/regen_loc_languages.ps1` copies both
+`*_l_english.yml` files to the other 10 game languages (taken from the game's localization folders) with the header
+`l_<lang>:`, UTF-8 BOM and the same line endings. The mod only adds new keys (checked: none of its 23 keys exists in
+vanilla), so the copies never hide the game's own translations. **Re-run it after every change to the English files.**
+
 ## Potential limit (not applied): town population gate 5 -> 10
 Seen with Prosper or Perish (run 18a3081e, 1500 save, Europe; AI urbanization 0.6 from 1337): of 715 towns founded
 since 1337, **143 have under 10,000 people** - avg 7.4k people, 0.4k burghers, tax 2.8 (a rural location averages
