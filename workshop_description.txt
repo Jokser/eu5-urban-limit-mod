@@ -53,7 +53,7 @@ A perfect match is not possible with the game's economy and AI. The goal is a be
 
 [h2]Compatibility[/h2]
 [list]
-[*][b]Start a new game.[/b] In a running game towns would lose their rank control and have no council hall.
+[*][b]Can be added to a running game.[/b] One thing to know: existing towns lose the +5% control from their rank and have no council hall yet, so build the early council halls in your towns. The AI does it on its own, and quickly.
 [*][b]Do not use together with the original Urban limit.[/b] They share some triggers.
 [*]Replaces [i]location_ranks/00_default.txt[/i], [i]town_setups/00_default.txt[/i] and [i]goods_demand/special_construction_demands.txt[/i] (all generated from the current game version) and redefines the three council halls. Mods that change the same files or buildings will conflict.
 [*]English text in every game language (no empty tooltips).

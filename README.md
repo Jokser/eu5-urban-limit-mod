@@ -111,7 +111,8 @@ rank gives `local_max_control = 0.05` for free, so the AI founded towns for cont
   keeps its control. New towns build their own.
 - Production methods are renamed `urb_*_council_hall_maintenance`: an override with the vanilla PM name is rejected
   ("duplicated production method name").
-- **New game only:** in an existing save towns lose the rank control and have no hall.
+- **Existing saves:** the mod can be added to a running game, but towns there lose the rank control and have no hall
+  until one is built (the player builds them; the AI does it on its own, quickly).
 
 ## Results (observer run 306bdf22, 1337-1800, Europe)
 | Year | 1402 | 1501 | 1550 | 1600 | 1650 | 1700 | 1752 | 1800 |
