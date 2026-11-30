@@ -59,5 +59,8 @@ A perfect match is not possible with the game's economy and AI. The goal is a be
 [*]English text in every game language (no empty tooltips).
 [/list]
 
+[h2]Source[/h2]
+Source code, generators and the analysis tools: [url=https://github.com/Jokser/eu5-urban-limit-mod]github.com/Jokser/eu5-urban-limit-mod[/url]
+
 [h2]Credits[/h2]
 Based on the idea and the province caps of [b]Urban limit[/b] by [b]Emperor VI[/b] (Total Realism Mod). Historical data: J. de Vries (1984), via the [i]europop[/i] dataset.
