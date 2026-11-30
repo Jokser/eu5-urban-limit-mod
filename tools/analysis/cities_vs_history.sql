@@ -2,7 +2,7 @@
 -- Game towns/cities vs de Vries (historical towns of 10,000+), per save, for the regions de Vries covers.
 -- Historical data: de Vries, European Urbanization 1500-1800 (towns that reached 10,000), read from europop.csv
 -- (city,region,year,population in thousands; NA = unknown) and europop_aliases.csv (europop_name,game_name) in
--- $EU5_REFDATA, default C:/Users/user/Documents/EU5_reference_data. The data is NOT in this repository (this folder
+-- $EU5_REFDATA, default ~/Documents/EU5_reference_data. The data is NOT in this repository (this folder
 -- ships with the mod; licence of the dataset unknown).
 -- A save is compared with the nearest de Vries year (1500..1800 by 50); saves before 1475 are skipped.
 -- Burghers and populations in thousands.
@@ -13,10 +13,10 @@ SELECT city,
        region AS hist_region,
        year::INTEGER AS year,
        TRY_CAST(population AS DOUBLE) AS population_k      -- NULL where the source says NA
-FROM read_csv('{env:EU5_REFDATA|C:/Users/user/Documents/EU5_reference_data}/europop.csv', header = true, all_varchar = true);
+FROM read_csv('{env:EU5_REFDATA|~/Documents/EU5_reference_data}/europop.csv', header = true, all_varchar = true);
 
 CREATE OR REPLACE TEMP TABLE europop_aliases AS
-SELECT europop_name AS norm, game_name FROM read_csv('{env:EU5_REFDATA|C:/Users/user/Documents/EU5_reference_data}/europop_aliases.csv', header = true, all_varchar = true);
+SELECT europop_name AS norm, game_name FROM read_csv('{env:EU5_REFDATA|~/Documents/EU5_reference_data}/europop_aliases.csv', header = true, all_varchar = true);
 
 -- de Vries city -> game location name (alias if there is one, else the normalised name)
 CREATE OR REPLACE TEMP VIEW europop_cities AS

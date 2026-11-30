@@ -21,5 +21,5 @@ Europe = `continent = 'europe'` in the map's `definitions.txt`.
 **Historical data** for `cities_vs_history.sql` (de Vries, *European Urbanization 1500-1800*: towns that reached
 10,000) is read from `europop.csv` (`city,region,year,population` in thousands, `NA` = unknown) and
 `europop_aliases.csv` (`europop_name,game_name`, for names that differ from the game's) in the folder given by the
-environment variable `EU5_REFDATA` (default `C:/Users/user/Documents/EU5_reference_data`). The data is not in this
+environment variable `EU5_REFDATA` (default `~/Documents/EU5_reference_data`). The data is not in this
 folder on purpose: the folder ships with the mod, and the dataset's licence is unknown.

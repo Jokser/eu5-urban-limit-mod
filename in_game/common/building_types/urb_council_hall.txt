@@ -1,6 +1,6 @@
-﻿# Urban Limit Reworked (1.2 experiment, 2026-11-26): the town rank no longer gives +5% max control; the early council
+﻿# Urban Limit Reworked (1.2, 2026-11-26): the town rank no longer gives +5% max control; the early council
 # hall does instead (town council / magistrate). It is available from 1337 (advances/urb_council_unlock.txt) and every
-# starting town and city gets one (on_action/urb_on_actions.txt). Changed from vanilla early_council_hall:
+# starting town and city gets one (town_setups/00_default.txt, generated). Changed from vanilla early_council_hall:
 #   - built like a marketplace (180 days instead of 365, not `expensive`), from timber only (no masonry or glass);
 #   - upkeep: lumber 0.1 + beeswax 0.02 (firewood and repairs; candles and seals for charters) instead of paper 0.2 +
 #     books 0.05 - giving ~1,070 halls at the start would have nearly doubled world paper and books demand;

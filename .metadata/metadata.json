@@ -1,9 +1,9 @@
 ﻿{
 	"name":	"Urban Limit Reworked",
 	"id":	"urban.limit.rework",
-	"version":	"1.2.1",
+	"version":	"1.2.2",
 	"supported_game_version":	"1.4",
-	"short_description":	"Limited, geography-aware urbanization. Each province holds a limited number of towns and cities, growing with Global Trade, Manufactories and Industrialization; a city needs 5,000 burghers, and where they can grow now depends on climate, rivers, coasts and lakes, and the local resources: desert and tundra stay rural, fertile river valleys and rich trade goods support towns and cities.",
+	"short_description":	"Limited, geography-aware urbanization. Towns and cities grow only where climate, rivers, coasts, lakes and local resources could support them, and each province holds a limited number, growing with Global Trade, Manufactories and Industrialization. A city needs 5,000 burghers; town control comes from the town council, not the rank. The AI founds more towns than in vanilla 1.4, but in sensible places.",
 	"tags":	["Gameplay"],
 	"relationships":	[],
 	"game_custom_data":	{
