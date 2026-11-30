@@ -24,3 +24,5 @@
   urb_early_council_hall_maintenance: "Early Council Halls"
   urb_council_hall_maintenance: "Council Halls"
   urb_modern_council_hall_maintenance: "Modern Council Halls"
+  # goods demand of building an early council hall (goods_demand/urb_council_construction.txt)
+  urb_council_hall_construction: "Building Town Councils"
